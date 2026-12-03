@@ -1,0 +1,41 @@
+{
+  "name": "zamp-outreach-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Candidate-built prototype (PS-3) for Zamp AI company research and personalized outreach.",
+  "scripts": {
+    "dev": "concurrently -n web,worker -c cyan,magenta \"next dev --port 3000\" \"tsx watch worker/index.ts\"",
+    "dev:web": "next dev --port 3000",
+    "dev:worker": "tsx watch worker/index.ts",
+    "build": "next build",
+    "start": "sh -c 'next start -H 0.0.0.0 -p ${PORT:-3000}'",
+    "start:all": "concurrently -n web,worker -c cyan,magenta \"sh -c 'next start -H 0.0.0.0 -p ${PORT:-3000}'\" \"tsx worker/index.ts\"",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "dotenv": "^16.5.0",
+    "lucide-react": "^0.511.0",
+    "nanoid": "^5.1.5",
+    "next": "^15.3.3",
+    "openai": "^4.104.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.25.30"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.7",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.15.21",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "concurrently": "^9.1.2",
+    "ffmpeg-static": "^5.3.0",
+    "playwright": "^1.65.2",
+    "tailwindcss": "^4.1.7",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  }
+}
